@@ -1,26 +1,33 @@
-# Workflow
-# Should have name
+# This is workflow name
+name: Hello 
 
-name: hello
-  
+# runs on an automatic trigger, whenever change is pushed to branch (deployment)
 on:
-  workflow_dispatch: 
-  
-# Jobstage
-# Should be inside the workflow
+  # workflow_dispatch:
+  push:
+    branches: [main]
+  #   paths:
+  #     - '**.html'
 
+  pull_request:
+    branches: [main]
+
+# these are jobs inside the workflow
 jobs:
-  say-hello:
+
+  # this is the name of the job
+  greet:
+    # this is github runner, each job runs on a runner
     runs-on: ubuntu-latest
     steps:
-    - name: say hello to everyone
-      run: echo "hello everyone"
-    
-  
+      - name: say hello to users
+        run: echo "Hello Everyone"
 
-# Steps
-# Should be inside the job
+      - name: say hello to username
+        run: echo "Hello $USER"
 
-
-# Actions
-# Should be indside the steps
+  details:
+    runs-on: ubuntu-latest
+    steps:
+      - name: version of python, docker, etc
+        run: docker --version && python --version
