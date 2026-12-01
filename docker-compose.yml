@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    image: ${DOCKERHUB_USER:-khankkaif376}/github-actions-practice-main:${DOCKER_TAG:-dev}
+    ports:
+      - "80:80"
+    restart: unless-stopped
